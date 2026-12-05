@@ -100,7 +100,7 @@ namespace TypeGen.Generators
             {
                 return GenerateEnum(type);
             }
-            if (type.IsClass || type.IsInterface)
+            if (type.IsClass || type.IsInterface || IsStruct(type))
             {
                 if (type.IsGenericType && !type.IsGenericTypeDefinition)
                 {
@@ -121,6 +121,11 @@ namespace TypeGen.Generators
             }
 
             return new AnyType() { ExtraData = { { SOURCETYPE_KEY, type } } };
+        }
+
+        private bool IsStruct(Type type)
+        {
+            return type.IsValueType && !type.IsEnum;
         }
 
         private static bool IsDictionaryType(Type type)
