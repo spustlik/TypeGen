@@ -43,6 +43,7 @@
     <Compile Include="Generators\KoGenerationStrategy.cs" />
     <Compile Include="Generators\NamingHelper.cs" />
     <Compile Include="Generators\Optimizer.cs" />
+    <Compile Include="Generators\Reflection\TypeGenAttributes.cs" />
     <Compile Include="Generators\Reflection\GenerationStrategy.cs" />
     <Compile Include="Generators\Reflection\CoreGenerationStrategy.cs" />
     <Compile Include="Generators\Reflection\IReflectionGenerationStrategy.cs" />
@@ -52,12 +53,14 @@
     <Compile Include="Generators\Reflection\ReflectionAdhoc.cs" />
     <Compile Include="Generators\Reflection\ReflectionGenerator.cs" />
     <Compile Include="Generators\RegexExtensions.cs" />
+    <Compile Include="Generators\TsApiGenerator.cs" />
     <Compile Include="Generators\WebApiModelReflection.CoreApiReflection.cs" />
     <Compile Include="Generators\WebApiModelReflection.cs" />
     <Compile Include="Generators\WebApiModelReflection.IWebApiReflection.cs" />
     <Compile Include="Generators\WebApiModelReflection.NetApiReflection.cs" />
     <Compile Include="Generators\WebApiProxyGenerator2.cs" />
     <Compile Include="Generators\WebApiProxyGenerator.cs" />
+    <Compile Include="Generators\WebApiProxyGenerator3.cs" />
     <Compile Include="Output\AliasNameResolver.cs" />
     <Compile Include="Output\DefaultNameResolver.cs" />
     <Compile Include="Output\INameResolver.cs" />
