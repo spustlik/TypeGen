@@ -31,7 +31,7 @@ namespace TypeGen.Generators
             //each module means own namespace
             var modules = GenerateReflectedTypesToModules(modelTypes.Concat(MoreModelTypes));
             TypescriptModule modelsModule = modules.First();
-            _nameResolver.ThisModule = modelsModule;
+            //_nameResolver.ThisModule = modelsModule;
             _generationStrategy.TargetModule = modelsModule;
             var apiReflection = new WebApiModelReflection()
             {
@@ -77,8 +77,8 @@ namespace TypeGen.Generators
                 ns = StripNamespace(ns);
                 var module = GenerateReflectedModels(g, ns);
                 result.Add(module);
-                if (result.Count == 1)
-                    _nameResolver.ThisModule = module;
+                //if (result.Count == 1)
+                //    _nameResolver.ThisModule = module;
                 _nameResolver.AddModule(module);
             }
             return result;
@@ -87,7 +87,7 @@ namespace TypeGen.Generators
         private void WriteApi(TypescriptModule mModels, TypescriptModule apiModule)
         {
             _nameResolver.EnableFails = true;
-            _nameResolver.ThisModule = apiModule;
+            //_nameResolver.ThisModule = apiModule;
             _nameResolver.AddModule(mModels);
 
             var g = new OutputGenerator(_nameResolver);

@@ -89,9 +89,11 @@ namespace TypeGen.Generators
             if (Optimized)
             {
                 GenerateOptimizedMembers(cls, intf);
-                return;
             }
-            GenerateMembers(cls, intf);
+            else
+            {
+                GenerateMembers(cls, intf);
+            }
         }
 
         protected virtual void GenerateOptimizedMembers(ClassType targetClass, DeclarationBase source)

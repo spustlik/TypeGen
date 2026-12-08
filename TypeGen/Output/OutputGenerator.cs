@@ -44,7 +44,14 @@ namespace TypeGen
         private void GenerateModule(TypescriptModule module, Func<ModuleElement, bool> elementFilter = null)
         {
             GenerateLineComment(module.Comment);
-            Formatter.Write("module ");
+            if (module.IsNamespace)
+            {
+                Formatter.Write("namespace ");
+            }
+            else
+            {
+                Formatter.Write("module ");
+            }
             Formatter.Write(module.Name);
             Formatter.Write(" {");
             Formatter.WriteLine();
@@ -97,7 +104,7 @@ namespace TypeGen
             return comment.Split(new[] { '\xa' });
         }
 
-        public void GenerateModuleContent(TypescriptModule module, Func<ModuleElement, bool> elementFilter)
+        public void GenerateModuleContent(TypescriptModule module, Func<ModuleElement, bool> elementFilter = null)
         {
             var members = module.Members.AsEnumerable();
             if (elementFilter != null)

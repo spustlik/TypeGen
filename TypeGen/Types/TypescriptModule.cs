@@ -10,7 +10,9 @@ namespace TypeGen
     {
         public string Comment { get; set; }
         public string Name { get; set; }
-        public List<ModuleElement> Members { get; internal set; }
+        public List<ModuleElement> Members { get; private set; }
+        public bool IsNamespace { get; set; } = false;
+
         public TypescriptModule(string name)
         {
             Name = name;
